@@ -1,4 +1,4 @@
-import { format } from "fmt/duration";
+import { format } from "jsr:@std/fmt@1.0.10/duration";
 
 type JsonPrimitive = string | number | boolean | null;
 type JsonObject = { [key: string]: JsonValue };
