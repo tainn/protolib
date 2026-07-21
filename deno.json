@@ -3,7 +3,9 @@
   "description": "Prototype Deno library",
   "license": "MIT",
   "exports": "./src/mod.ts",
-  "imports": {},
+  "imports": {
+    "fmt": "jsr:@std/fmt@1.0.10"
+  },
   "tasks": {
     "c0": "deno lint --fix src && deno fmt src && deno check src",
     "up": "deno update --latest && rm -rf vendor && deno install"
@@ -30,7 +32,6 @@
         "no-sparse-arrays",
         "no-sync-fn-in-async-fn",
         "no-throw-literal",
-        "no-undef",
         "prefer-ascii",
         "single-var-declarator",
         "triple-slash-reference",
