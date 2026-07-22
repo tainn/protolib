@@ -27,7 +27,7 @@ class LogWrapper {
       });
     }
 
-    if (Deno.env.get("LW_INDENT")) {
+    if (Deno.env.get("LW_NON_COMPACT")) {
       return JSON.stringify(payload, null, 2);
     }
 
