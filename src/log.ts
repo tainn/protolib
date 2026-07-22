@@ -11,7 +11,19 @@ class LogWrapper {
       content: content,
     };
 
-    return Deno.env.get("LW_PRETTY") ? JSON.stringify(payload, null, 2) : JSON.stringify(payload);
+    if (Deno.env.get("LW_INSPECT_NON_COMPACT")) {
+      return Deno.inspect(payload, { depth: Infinity, colors: true, compact: false });
+    }
+
+    if (Deno.env.get("LW_INSPECT_COMPACT")) {
+      return Deno.inspect(payload, { depth: Infinity, colors: true });
+    }
+
+    if (Deno.env.get("LW_INDENT")) {
+      return JSON.stringify(payload, null, 2);
+    }
+
+    return JSON.stringify(payload);
   }
 
   debug(content: JsonValue): void {
