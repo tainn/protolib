@@ -12,11 +12,19 @@ class LogWrapper {
     };
 
     if (Deno.env.get("LW_INSPECT_NON_COMPACT")) {
-      return Deno.inspect(payload, { depth: Infinity, colors: true, compact: false });
+      return Deno.inspect(payload, {
+        depth: Infinity,
+        colors: true,
+        compact: false,
+        breakLength: Infinity,
+      });
     }
 
     if (Deno.env.get("LW_INSPECT_COMPACT")) {
-      return Deno.inspect(payload, { depth: Infinity, colors: true });
+      return Deno.inspect(payload, {
+        depth: Infinity,
+        colors: true,
+      });
     }
 
     if (Deno.env.get("LW_INDENT")) {
