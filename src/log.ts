@@ -16,7 +16,6 @@ class LogWrapper {
         depth: Infinity,
         colors: true,
         compact: false,
-        breakLength: Infinity,
       });
     }
 
@@ -24,6 +23,7 @@ class LogWrapper {
       return Deno.inspect(payload, {
         depth: Infinity,
         colors: true,
+        breakLength: Infinity,
       });
     }
 
