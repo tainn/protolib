@@ -4,28 +4,30 @@ type JsonArray = JsonValue[];
 type JsonValue = JsonPrimitive | JsonObject | JsonArray;
 
 class LogWrapper {
-  #jsonStructure(level: string, content: JsonValue): string {
-    return JSON.stringify({
+  #wrap(level: string, content: JsonValue): string {
+    const payload = {
       time: Temporal.Now.instant().toString({ fractionalSecondDigits: 9 }),
       level: level,
       content: content,
-    });
+    };
+
+    return Deno.env.get("LW_PRETTY") ? JSON.stringify(payload, null, 2) : JSON.stringify(payload);
   }
 
   debug(content: JsonValue): void {
-    console.debug(this.#jsonStructure("debug", content));
+    console.debug(this.#wrap("debug", content));
   }
 
   info(content: JsonValue): void {
-    console.info(this.#jsonStructure("info", content));
+    console.info(this.#wrap("info", content));
   }
 
   warn(content: JsonValue): void {
-    console.warn(this.#jsonStructure("warn", content));
+    console.warn(this.#wrap("warn", content));
   }
 
   error(content: JsonValue): void {
-    console.error(this.#jsonStructure("error", content));
+    console.error(this.#wrap("error", content));
   }
 }
 
