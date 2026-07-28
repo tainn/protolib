@@ -3,10 +3,8 @@
   "description": "Prototype Deno library",
   "license": "MIT",
   "exports": "./src/mod.ts",
-  "tasks": {
-    "c0": "deno lint --fix src && deno fmt src && deno check src",
-    "up": "deno update --latest && rm -rf vendor && deno install"
-  },
+  "vendor": true,
+  "minimumDependencyAge": "PT48H",
   "lint": {
     "include": [
       "src"

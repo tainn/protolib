@@ -1,3 +1,3 @@
 # protolib
 
-Prototype Deno library
+Prototype `deno` library
