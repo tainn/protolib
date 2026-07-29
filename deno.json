@@ -5,6 +5,7 @@
   "exports": "./src/mod.ts",
   "vendor": true,
   "minimumDependencyAge": "PT48H",
+  "imports": {},
   "lint": {
     "include": [
       "src"
