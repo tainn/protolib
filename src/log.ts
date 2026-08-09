@@ -11,7 +11,7 @@ class LogWrapper {
       content: content,
     };
 
-    if (Deno.env.get("LW_INSPECT_NON_COMPACT")) {
+    if (Deno.env.get("LOGW_INSPECT_NON_COMPACT")) {
       return Deno.inspect(payload, {
         depth: Infinity,
         colors: true,
@@ -19,7 +19,7 @@ class LogWrapper {
       });
     }
 
-    if (Deno.env.get("LW_INSPECT_COMPACT")) {
+    if (Deno.env.get("LOGW_INSPECT_COMPACT")) {
       return Deno.inspect(payload, {
         depth: Infinity,
         colors: true,
@@ -27,7 +27,7 @@ class LogWrapper {
       });
     }
 
-    if (Deno.env.get("LW_NON_COMPACT")) {
+    if (Deno.env.get("LOGW_NON_COMPACT")) {
       return JSON.stringify(payload, null, 2);
     }
 
@@ -56,12 +56,12 @@ class LogWrapper {
  *
  * @example
  * ```ts
- * import { lw } from "protolib";
+ * import { logw } from "protolib";
  *
- * lw.debug("foo");
- * lw.info("bar");
- * lw.warn("baz");
- * lw.error("qux");
+ * logw.debug("foo");
+ * logw.info("bar");
+ * logw.warn("baz");
+ * logw.error("qux");
  * ```
  */
-export const lw: LogWrapper = new LogWrapper();
+export const logw: LogWrapper = new LogWrapper();

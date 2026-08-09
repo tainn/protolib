@@ -2,4 +2,4 @@
  * @module
  * Root module
  */
-export { lw } from "./log.ts";
+export { logw } from "./log.ts";
